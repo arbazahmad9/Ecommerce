@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeekNito Stylish UI</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            background: #f5f7fa;
+        }
+        .header {
+            height: 70px;
+            width: 100%;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo h1 {
+            margin: 0;
+            font-weight: 800;
+            font-size: 22px;
+            color: #1a237e;
+        }
+
+        .logo p {
+            margin: 0;
+            color: #1a237e;
+            font-size: 13px;
+        }
+
+        .search-box input {
+            padding: 8px 12px;
+            border-radius: 5px;
+            border: 1px solid #d3d3d3;
+            background: #eef1f5;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .search-box button {
+            padding: 8px 14px;
+            margin-left: 6px;
+            background: #1a237e;
+            border: none;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .search-box button:hover {
+            background: #0d1660;
+        }
+
+        .links a {
+            color: #1a237e;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            margin-left: 15px;
+            transition: 0.2s;
+        }
+
+        .links a:hover {
+            color: #0d1660;
+        }
+
+        #loader {
+            background: #1a237e;
+            color: white;
+            padding: 15px 20px;
+            width: fit-content;
+            margin: 30px auto;
+            border-radius: 6px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%{opacity: 1;}
+            50%{opacity: 0.4;}
+            100%{opacity: 1;}
+        }
+
+        #products {
+            margin-top: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: center;
+        }
+
+        .product-box {
+            width: 230px;
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .product-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+        }
+
+        .product-box img {
+            height: 130px;
+            width: auto;
+            object-fit: contain;
+            margin-bottom: 10px;
+        }
+
+        .price-rating {
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 10px;
+        }
+
+        .price {
+            background: #2e7d32;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 5px;
+        }
+
+        .rating {
+            background: #0288d1;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 5px;
+        }
+
+        .buy-btn {
+            margin-top: 10px;
+            background: #2e7d32;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .buy-btn:hover {
+            background: #1b5e20;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <div class="logo">
+            <h1>GEEKNITO</h1>
+            <p id="time"></p>
+        </div>
+
+        <div class="search-box">
+            <input type="text" placeholder="Search here...">
+            <button>Search</button>
+        </div>
+
+        <div class="links">
+            <a href="#">Google</a>
+            <a href="#">Facebook</a>
+            <a href="#">WhatsApp</a>
+        </div>
+    </div>
+
+    <div id="loader">Loading products...</div>
+    <div id="products"></div>
+
+    <script>
+        document.getElementById("time").innerText = new Date().toLocaleString();
+
+        const loadData = async () => {
+            try {
+                const res = await fetch("https://fakestoreapi.com/products");
+                const data = await res.json();
+
+                data.map((item) => {
+                    const product = document.createElement("div");
+                    product.className = "product-box";
+
+                    product.innerHTML = `
+                        <p><b>${item.title.substring(0, 20)}...</b></p>
+                        <img src="${item.image}" alt="product" />
+                        
+                        <div class="price-rating">
+                            <span class="price">₹ ${item.price}</span>
+                            <span class="rating">⭐ ${item.rating.rate}</span>
+                        </div>
+
+                        <button class="buy-btn">Buy Now</button>
+                    `;
+
+                    document.getElementById("products").appendChild(product);
+                });
+
+                document.getElementById("loader").style.display = "none";
+
+            } catch (err) {
+                document.getElementById("loader").innerText =
+                    "Oops! Something went wrong.";
+            }
+        };
+
+        loadData();
+    </script>
+</body>
+</html>
